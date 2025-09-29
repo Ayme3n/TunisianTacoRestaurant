@@ -23,7 +23,7 @@ namespace TequliasRestaurant.Controllers
         }
 
         [Authorize]
-        [HttpGet]
+        [HttpGet] 
         public async Task<IActionResult> Create()
         {
             //ViewBag.Products = await _products.GetAllAsync();

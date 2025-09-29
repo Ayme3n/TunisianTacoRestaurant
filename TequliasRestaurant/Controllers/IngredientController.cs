@@ -6,7 +6,7 @@ namespace TequliasRestaurant.Controllers
 {
     public class IngredientController : Controller
     {
-        private Repository<Ingredient> ingredients;
+        private Repository<Ingredient> ingredients; // Repository<Ingredient> is a specific implementation of Repository<T> where T = Ingredient.
 
         public IngredientController(ApplicationDbContext context)
         {
@@ -35,7 +35,7 @@ namespace TequliasRestaurant.Controllers
         {
             if (ModelState.IsValid)
             {
-                await ingredients.AddAsync(ingredient);
+                await ingredients.AddAsync(ingredient); // Calls AddAsync from the repository to insert into the DB.
                 return RedirectToAction("Index");
             }
             return View(ingredient);
@@ -63,7 +63,7 @@ namespace TequliasRestaurant.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
+        [ValidateAntiForgeryToken] // security
         public async Task<IActionResult> Edit(Ingredient ingredient)
         {
             if (ModelState.IsValid)

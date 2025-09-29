@@ -1,5 +1,6 @@
 ﻿
-
+// Works with any entity (like Product, Order, Ingredient, etc.).
+// Uses Entity Framework Core to interact with the database.
 
 using Microsoft.EntityFrameworkCore;
 using TequliasRestaurant.Data;
@@ -14,7 +15,7 @@ namespace TequliasRestaurant.Models
         public Repository(ApplicationDbContext context)
         {
             _context = context;
-            _dbSet = context.Set<T>();
+            _dbSet = context.Set<T>(); // This gives you access to the table of type T in the EF Core context.
         }
 
         public async Task AddAsync(T entity)
